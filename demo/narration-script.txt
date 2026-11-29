@@ -1,0 +1,17 @@
+SEGMENT 1 — Intro + sample (~17s)
+Meet BagyoReady. The Philippines gets about twenty typhoons a year, and most families start preparing the night before. BagyoReady turns a plain-words description of your household into a complete typhoon plan — in two minutes.
+
+SEGMENT 2 — AI understanding (~16s)
+Describe your family however you'd say it — in English or Filipino. The on-device AI reads it and understands: two adults, two kids, a senior with diabetes, one dog, a wooden house on a flood-prone street.
+
+SEGMENT 3 — Quantities (~15s)
+It computes exactly how much to prepare — forty-five litres of water, five kilos of rice, thirty cans — scaled to your household, and to how many days you prepare for.
+
+SEGMENT 4 — Checklist (~17s)
+Then your personal go-bag checklist — over thirty items, adjusted for your family: an insulin cooler for diabetes, sandbags for a flood-prone street, roof tie-downs for a wooden house. Check items off, and watch your readiness climb.
+
+SEGMENT 5 — Timeline + emergency card (~16s)
+A timeline tells you what to do seventy-two hours before, the day before, and during the storm — and a printable emergency card puts your household and the hotlines on one page.
+
+SEGMENT 6 — Close (~13s)
+Everything runs on your device. No account, no uploads, no internet needed. BagyoReady: type your household, get your typhoon plan. Built for LaunchPad Hacks 2026.

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BagyoReady — Type your household. Get your typhoon plan.</title>
+<meta name="description" content="BagyoReady turns a plain-words description of your household into a personalized typhoon go-bag checklist, quantities, timeline and printable emergency card. 100% on-device — no sign-up, no data leaves your phone.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path d="M14 30a9 9 0 1 1 2.6-17.8A11 11 0 0 1 37 17a7 7 0 0 1-1 13H14z" fill="#ffd43b"/><path d="M26 30l-5 8h4l-3 6 8-9h-4l3-5z" fill="#0a1f33"/></svg>
+      <span class="brand-name">BagyoReady</span>
+      <span class="badge">LaunchPad Hacks 2026</span>
+    </div>
+    <h1>Type your household.<br>Get your typhoon plan.</h1>
+    <p class="lede">Describe your family in plain words — in English or Filipino — and BagyoReady's on-device AI builds your personal go-bag checklist, exact quantities, a 72-hour timeline and a printable emergency card. The Philippines gets about 20 typhoons a year. Most families prepare the night before. This takes two minutes.</p>
+    <div class="pill-row">
+      <span class="pill">100% on-device</span>
+      <span class="pill">Works offline</span>
+      <span class="pill">No sign-up</span>
+      <span class="pill">No data leaves your device</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card" id="inputCard">
+    <h2>1 · Tell us about your household</h2>
+    <p class="hint">Write it the way you'd say it. Example: <em>“We are 2 adults and 2 kids, plus lola who is 72 and has diabetes. We have 1 dog. Our house is wood and our street floods when it rains hard.”</em></p>
+    <textarea id="householdText" rows="4" placeholder="e.g. We are 2 adults and 2 kids, plus lola who is 72 and has diabetes. We have 1 dog. Our house is wood and our street floods when it rains hard."></textarea>
+    <div class="btn-row">
+      <button id="sampleBtn" class="btn secondary" type="button">Use a sample household</button>
+      <button id="buildBtn" class="btn primary" type="button">Build my plan →</button>
+    </div>
+
+    <div class="controls">
+      <div class="ctl"><label for="adults">Adults</label><input id="adults" type="number" min="0" max="20" value="2"></div>
+      <div class="ctl"><label for="children">Children</label><input id="children" type="number" min="0" max="20" value="0"></div>
+      <div class="ctl"><label for="babies">Babies</label><input id="babies" type="number" min="0" max="10" value="0"></div>
+      <div class="ctl"><label for="seniors">Seniors (60+)</label><input id="seniors" type="number" min="0" max="10" value="0"></div>
+      <div class="ctl"><label for="pets">Pets</label><input id="pets" type="number" min="0" max="10" value="0"></div>
+      <div class="ctl"><label for="houseType">House type</label>
+        <select id="houseType">
+          <option value="unknown">Not sure</option>
+          <option value="concrete">Concrete</option>
+          <option value="wood">Wood</option>
+          <option value="nipa">Nipa / bamboo</option>
+          <option value="apartment">Apartment / condo</option>
+          <option value="bungalow">Bungalow</option>
+          <option value="two-storey">Two-storey</option>
+        </select>
+      </div>
+      <div class="ctl"><label for="signal">Typhoon signal</label>
+        <select id="signal">
+          <option value="1">Signal No. 1</option>
+          <option value="2">Signal No. 2</option>
+          <option value="3" selected>Signal No. 3</option>
+          <option value="4">Signal No. 4</option>
+          <option value="5">Signal No. 5</option>
+        </select>
+      </div>
+      <div class="ctl"><label for="days">Prepare for</label>
+        <select id="days">
+          <option value="3" selected>3 days</option>
+          <option value="5">5 days</option>
+          <option value="7">7 days</option>
+        </select>
+      </div>
+      <div class="ctl check"><label><input id="flood" type="checkbox"> Our area floods</label></div>
+    </div>
+    <p class="fine">The numbers above are filled in automatically from your description — edit them if the AI misunderstood anything.</p>
+  </section>
+
+  <section id="results" hidden>
+    <div class="card" id="summaryCard">
+      <h2>2 · Your plan</h2>
+      <div class="summary-grid">
+        <div class="ring-wrap">
+          <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+            <circle cx="60" cy="60" r="52" fill="none" stroke="#e9ecef" stroke-width="10"/>
+            <circle id="ringArc" cx="60" cy="60" r="52" fill="none" stroke="#2f9e44" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" transform="rotate(-90 60 60)"/>
+          </svg>
+          <div class="ring-text"><span id="readinessPct">0%</span><small id="readinessLabel">Not ready yet</small></div>
+        </div>
+        <div>
+          <p id="householdSummary" class="summary-line"></p>
+          <p><span id="riskBadge" class="risk">Risk: —</span></p>
+          <p id="signalInfo" class="muted"></p>
+          <ul id="notesOut" class="notes"></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>How much to prepare</h2>
+      <div id="quantOut" class="quant-grid"></div>
+    </div>
+
+    <div class="card">
+      <h2>Your go-bag checklist <span id="checkProgress" class="muted"></span></h2>
+      <div class="progress"><div id="progressBar"></div></div>
+      <div id="checklistOut"></div>
+      <div class="btn-row">
+        <button id="checkAllBtn" class="btn secondary" type="button">Check all</button>
+        <button id="resetBtn" class="btn secondary" type="button">Reset checklist</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>What to do, and when</h2>
+      <div id="timelineOut" class="timeline"></div>
+    </div>
+
+    <div class="card" id="emergencyCard">
+      <h2>Emergency card — print this</h2>
+      <div id="cardOut"></div>
+      <div class="btn-row print-hide">
+        <button id="printBtn" class="btn primary" type="button">Print emergency card</button>
+      </div>
+      <h3>Hotlines</h3>
+      <ul id="hotlinesOut" class="hotlines"></ul>
+      <p class="fine">Numbers verified from the Official Gazette and agency pages, Nov 2026. If a number fails, call 911.</p>
+    </div>
+  </section>
+
+  <section class="card" id="howCard">
+    <h2>How the AI works</h2>
+    <p>BagyoReady's AI is a small local language engine that runs entirely in your browser — nothing is uploaded, and there is no account or API key. It reads your description and:</p>
+    <ol>
+      <li><strong>Understands your household</strong> — counts adults, children, babies, seniors and pets, in English or Filipino (<em>tatlo kaming adults, isang bata, dalawang aso</em>), and spots medical needs (diabetes, asthma, hypertension, wheelchair…), house type and flood risk.</li>
+      <li><strong>Reasons about risk</strong> — combines the typhoon signal with your house type and flood exposure into a risk level, and adjusts the plan (sandbags for flood zones, roof tie-downs for wooden houses, insulin coolers for diabetes).</li>
+      <li><strong>Computes exact quantities</strong> — water, rice, canned goods, diapers and cash, scaled to your household size and how many days you prepare for.</li>
+    </ol>
+    <p class="fine">BagyoReady is an advisory tool. Always follow PAGASA bulletins and your LGU / barangay evacuation orders — they override anything here.</p>
+  </section>
+</main>
+
+<footer class="wrap fine">
+  Built for LaunchPad Hacks 2026 (Hack4TodayOrg) by Janiya Bautista. The local AI engine was built with assistance from Muse. Source: MIT-licensed, link on the Devpost page.
+</footer>
+
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
